@@ -1,0 +1,12 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const file=path.join(__dirname,'media-ui.js');
+function media(){assert.ok(fs.existsSync(file),'media module exists');const ctx={};vm.runInNewContext(fs.readFileSync(file,'utf8'),ctx);return ctx.StravaMedia;}
+const plain=x=>JSON.parse(JSON.stringify(x));
+test('badges describe only available GPS and safe local photographs',()=>{const m=media();assert.deepEqual(plain(m.badges({})),[]);assert.deepEqual(plain(m.badges({route:{status:'ok',virtual:true,segments:[[[50,14]]]},photos:[{src:'assets/photos/a.jpg'},{src:'https://example.com/a.jpg'}]})),[{kind:'route',label:'Virtuální GPS'},{kind:'photos',label:'Foto · 1'}]);});
+test('route presentation distinguishes missing, no GPS, error, empty and virtual geography; area link contains only bounds',()=>{const m=media();for(const [status,text] of [['missing','chybí'],['no-gps','neobsahuje GPS'],['error','nepodařilo'],['ok','žádné platné']])assert.ok(m.routeMessage({route:{status}}).includes(text));assert.match(m.routeMessage({sport:'Virtuální jízda',route:{status:'ok',segments:[[[50,14],[51,15]]]}}),/Virtuální trasa/);assert.equal(m.areaLink({}),null);const url=new URL(m.areaLink({route:{status:'ok',segments:[[[50,14],[51,15]]]}}));assert.equal(url.origin,'https://www.openstreetmap.org');assert.equal(url.searchParams.get('bbox'),'14,50,15,51');assert.equal(url.searchParams.has('route'),false);});
+test('photos accepts only local photo paths, preserves ordering, and falls back to original for absent thumbnail',()=>{const m=media();const good={src:'assets/photos/a.jpg',thumb:'assets/thumbs/a.jpg',width:100,height:200};assert.deepEqual(plain(m.photos({photos:[good,{src:'https://example.com/a.jpg'},{src:'assets/photos/../a.jpg'},{src:'assets/photos/%2e%2e/a.jpg'},{src:'assets/photos/b.jpg'},null]})),[good,{src:'assets/photos/b.jpg',thumb:'assets/photos/b.jpg'}]);assert.deepEqual(plain(m.photos({})),[]);});
+test('validRoutes keeps geographic segments separate and splits invalid points without inventing connections',()=>{const m=media();const a={route:{status:'ok',segments:[[[50,14],[50.1,14.1],[91,14],[51,15],[51.1,15.1]],[[0,0],[0,1]],[[null,2]],'bad']}};assert.deepEqual(plain(m.validRoutes(a)),[[[50,14],[50.1,14.1]],[[51,15],[51.1,15.1]],[[0,0],[0,1]]]);assert.deepEqual(plain(m.validRoutes({route:{status:'error',segments:a.route.segments}})),[]);assert.deepEqual(plain(m.validRoutes({})),[]);});

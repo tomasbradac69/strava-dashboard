@@ -1,0 +1,32 @@
+/* Secondary media; retain the dashboard's cream / ink / orange tokens. */
+.media-ribbon{display:flex;gap:12px;margin:0 0 24px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.media-memory{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:12px;flex:1 0 0;min-width:0;padding:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;scroll-snap-align:start}
+.media-memory img{display:block;width:104px;height:86px;object-fit:cover;background:#eae8df}
+.media-memory-caption{display:block;padding:9px 12px 9px 0;font-size:12px;line-height:1.55;overflow-wrap:anywhere;max-height:86px;overflow:auto}
+.media-memory img[hidden],.media-thumb img[hidden]{display:none}
+.media-memory:hover,.media-thumb:hover{border-color:var(--accent)}
+#detail{width:calc(100% - 32px);max-width:1050px;max-height:calc(100dvh - 32px);overflow:auto}
+#detail-media{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,1fr);gap:24px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.media-route,.media-photos{min-width:0}.media-heading{font-size:15px;font-weight:650;margin-bottom:8px}
+.media-status{font-size:12px;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.media-map{height:360px;width:100%;background:#fafaf7;border:1px solid var(--line);border-radius:4px;isolation:isolate}
+.media-map-legend,.media-disclosure{font-size:12px;color:var(--muted);margin:9px 0;line-height:1.5}
+#load-basemap{font-size:12px;margin-top:4px;min-height:44px}
+.media-map .leaflet-control-zoom a{width:40px;height:44px;line-height:44px;color:var(--ink)}
+.media-map .leaflet-control-attribution{font-size:11px;background:#fff;color:#24251f}.media-map .leaflet-control-attribution a{color:#8e3214}
+.media-map .leaflet-control-scale-line{color:#24251f;background:#ffffffe6}
+.media-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:460px;overflow:auto;padding:2px}
+.media-thumb{display:grid;place-items:center;min-height:100px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#eae8df}
+.media-thumb img{display:block;width:100%;height:130px;object-fit:cover}.media-empty{font-size:12px;color:var(--muted);padding:10px;grid-column:1/-1}
+.media-badge{display:inline-block;font:10px/1.5 var(--mono);padding:2px 6px;margin:2px 5px 2px 0;border:1px solid var(--line);border-radius:3px;color:var(--muted);white-space:nowrap}
+#photo-viewer{width:calc(100% - 32px);max-width:1100px;max-height:calc(100dvh - 32px);padding:18px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;overflow:auto}
+#photo-viewer::backdrop{background:rgba(20,21,17,.82)}
+.media-viewer-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.media-photo-stage{display:grid;place-items:center;background:#eae8df;min-height:120px}
+#photo-full{display:block;max-width:100%;width:auto;height:auto;max-height:calc(100dvh - 235px);object-fit:contain}
+#photo-full[hidden]{display:none}.media-photo-caption{font-size:13px;margin:12px 0;overflow-wrap:anywhere}
+.media-photo-error{font-size:13px;color:var(--accent);margin-top:8px}.media-photo-error:empty{display:none}
+.media-photo-nav{display:flex;justify-content:space-between;gap:12px}.media-photo-nav button{min-height:44px}
+@media(max-width:800px){#detail-media{grid-template-columns:1fr}.media-gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-height:300px}.media-memory{flex:0 0 290px}}
+@media(max-width:600px){.media-ribbon{gap:9px;margin-bottom:18px}.media-memory{flex-basis:260px;grid-template-columns:86px minmax(0,1fr)}.media-memory img{width:86px;height:78px}.media-memory-caption{font-size:11px;max-height:78px}#detail{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:16px}#detail-media{gap:20px;margin-top:18px}.media-map{height:310px}.media-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.media-thumb img{height:120px}#photo-viewer{width:calc(100% - 16px);padding:12px}.media-photo-nav button{flex:1}}
+@media print{#personal-header,#detail-media,#photo-viewer{display:none}}
